@@ -1,0 +1,260 @@
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            135deg,
+            #f8f9fa,
+            #e9ecef
+        );
+}
+
+.profile-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.progress {
+    height: 10px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(
+        90deg,
+        #0d6efd,
+        #6610f2
+    );
+}
+
+section h2 {
+    font-weight: 700;
+}
+
+footer {
+    margin-top: 50px;
+}
+</style>
+{% extends 'Portfolio/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Portfolio Dashboard</h1>
+            <p class="text-muted">
+                Welcome, {{ user.username }}.
+            </p>
+        </div>
+
+        <a
+            href="/admin/"
+            class="btn btn-dark"
+        >
+            Open Admin Panel
+        </a>
+
+    </div>
+
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+
+                    <h2>
+                        {{ skills|length }}
+                    </h2>
+
+                    <p class="mb-0">
+                        Skills
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+
+                    <h2>
+                        {{ projects|length }}
+                    </h2>
+
+                    <p class="mb-0">
+                        Projects
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+
+                    <h2>
+                        {{ experiences|length }}
+                    </h2>
+
+                    <p class="mb-0">
+                        Experiences
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+
+                    <h2>
+                        {{ education|length }}
+                    </h2>
+
+                    <p class="mb-0">
+                        Education
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if profile %}
+
+    <div class="card shadow-sm mt-3">
+
+        <div class="card-body">
+
+            <h3>Profile Information</h3>
+
+            <hr>
+
+            <p>
+                <strong>Name:</strong>
+                {{ profile.name }}
+            </p>
+
+            <p>
+                <strong>Professional Title:</strong>
+                {{ profile.title }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ profile.email }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ profile.location }}
+            </p>
+
+            <a
+                href="/admin/Portfolio/profile/"
+                class="btn btn-primary"
+            >
+                Manage Profile
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No profile exists yet.
+        <a href="/admin/Portfolio/profile/add/">
+            Create your profile
+        </a>
+    </div>
+
+    {% endif %}
+
+
+    <div class="mt-4">
+
+        <h3>Manage Portfolio</h3>
+
+        <div class="list-group">
+
+            <a
+                href="/admin/Portfolio/skill/"
+                class="list-group-item list-group-item-action"
+            >
+                Manage Skills
+            </a>
+
+            <a
+                href="/admin/Portfolio/project/"
+                class="list-group-item list-group-item-action"
+            >
+                Manage Projects
+            </a>
+
+            <a
+                href="/admin/Portfolio/experience/"
+                class="list-group-item list-group-item-action"
+            >
+                Manage Experience
+            </a>
+
+            <a
+                href="/admin/Portfolio/education/"
+                class="list-group-item list-group-item-action"
+            >
+                Manage Education
+            </a>
+
+            <a
+                href="/admin/Portfolio/contactmessage/"
+                class="list-group-item list-group-item-action"
+            >
+                View Contact Messages
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends 'Portfolio/base.html' %}
+
+{% block title %}Curriculum Vitae{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    {% if profile %}
+
+    <div class="text-center mb-5">
+
+        {% if profile.profile_image %}
+            <img
+                src="{{ profile.profile_image.url }}"
+                width="150"
+                height="150"
+                class="rounded-circle mb-3"
+                alt="{{ profile.name }}"
+            >
+        {% endif %}
+
+        <h1>{{ profile.name }}</h1>
+
+        <h4 class="text-primary">
+            {{ profile.title }}
+        </h4>
+
+        <p>
+            {{ profile.email }}
+            {% if profile.phone %}
+                | {{ profile.phone }}
+            {% endif %}
+        </p>
+
+        {% if profile.location %}
+            <p>{{ profile.location }}</p>
+        {% endif %}
+
+        <p>
+            {{ profile.bio }}
+        </p>
+
+    </div>
+
+
+    <section class="mb-5">
+
+        <h2 class="border-bottom pb-2">
+            Technical Skills
+        </h2>
+
+        <div class="row">
+
+            {% for skill in skills %}
+            <div class="col-md-6">
+                <p>
+                    <strong>{{ skill.name }}</strong>
+                    — {{ skill.percentage }}%
+                </p>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <section class="mb-5">
+
+        <h2 class="border-bottom pb-2">
+            Work Experience
+        </h2>
+
+        {% for experience in experiences %}
+
+        <div class="mb-4">
+
+            <h4>
+                {{ experience.job_title }}
+            </h4>
+
+            <h6 class="text-primary">
+                {{ experience.company }}
+            </h6>
+
+            <p class="text-muted">
+                {{ experience.start_date }}
+                -
+                {% if experience.end_date %}
+                    {{ experience.end_date }}
+                {% else %}
+                    Present
+                {% endif %}
+            </p>
+
+            <p>
+                {{ experience.description }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <section class="mb-5">
+
+        <h2 class="border-bottom pb-2">
+            Education
+        </h2>
+
+        {% for item in education %}
+
+        <div class="mb-4">
+
+            <h4>{{ item.degree }}</h4>
+
+            <h6 class="text-primary">
+                {{ item.institution }}
+            </h6>
+
+            <p class="text-muted">
+                {{ item.start_date }}
+                -
+                {% if item.end_date %}
+                    {{ item.end_date }}
+                {% else %}
+                    Present
+                {% endif %}
+            </p>
+
+            <p>
+                {{ item.description }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <section>
+
+        <h2 class="border-bottom pb-2">
+            Projects
+        </h2>
+
+        {% for project in projects %}
+
+        <div class="mb-4">
+
+            <h4>{{ project.title }}</h4>
+
+            <p>
+                {{ project.description }}
+            </p>
+
+            <p>
+                <strong>Technologies:</strong>
+                {{ project.technologies }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    {% else %}
+
+        <div class="alert alert-warning">
+            Portfolio profile information has not been added yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
